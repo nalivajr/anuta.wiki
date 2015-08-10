@@ -61,6 +61,7 @@ To trigger view injection you need to call
 * `Alice.viewTools.setContentView` to initialize activity's inner views
 * `Alice.viewTools.createView` to initialize fragment's inner views
 * `Alice.viewTools.initView` to initialize custom view's inner views
+
 Also you can manualy specify `recusrsive` strategy by passing it as a param for these methods.
 
 ### Automatical View Injection in Activities

@@ -14,4 +14,4 @@ Right now Alice library contains next tools:
 All Alice's tools can be accessed using instances of util classes, which are inside Alice class. 
 
 ## Samples
-IN source code you can find two modules: alice and app. Module alice contains all the code of library. It can be compiled to .aar and used in other applications. Module app contains sample activities, which can help to anderstand how to use Alice.
+In source code you can find two modules: alice and app. Module alice contains all the code of library. It can be compiled to .aar and used in other applications. Module app contains sample activities, which can help to anderstand how to use Alice.

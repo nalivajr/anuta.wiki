@@ -5,7 +5,7 @@ Alice (Android Lightweignt Instruments CollEction) is a set of utilities, which 
 
 ## Components
 Right now Alice library contains next tools:
-* View Injection
+* [View Injection](https://github.com/nalivajr/alice/wiki/View-Injection)
 * Adapter Tools, which implement View Holder pattern
 * Simple ORM
 

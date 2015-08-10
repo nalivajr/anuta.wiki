@@ -100,3 +100,6 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
             return personList;
         }
     }
+
+### Future plans
+Rignt now only adapters for collection of items are supported. In future we are going to add an adapter, which will extend it to support stream-like item's adapter (like `CursorAdapter`)

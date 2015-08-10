@@ -53,8 +53,8 @@ Here the example of ORM usage.
         .....
     }
 
-        //Provider
-        public class SampleProvider extends AliceRelationalProvider {
+    //Provider
+    public class SampleProvider extends AliceRelationalProvider {
         @Override
         protected AliceRelationalDatabaseHelper createDatabaseHelper() {
             return new AliceRelationalDatabaseHelper(getContext(), "AliceSampleDB.db", null, Contract.DATABASE_VERSION) {
@@ -87,3 +87,14 @@ Here the example of ORM usage.
             return list;
         }
     }
+
+Now you are ready to use ORM tool via EntityManager.
+
+    SubSubItem ssItem = new SubSubItem();
+    EntityManager entityManager = new SampleEntityManager(DatabaseSampleActivity.this);
+    entityManager.save(ssItem);
+
+### Important notes.
+1. EntityManager works using Java reflection, so it's not recommended to use it from Main thread. In future releases we are going to implement API for async calls.
+2. Entity object MUST have one Id and one column, which name is `BaseColumns._ID`
+3. In future releases we also going to extend the entity manager, which will be able to read entities as stream (some kind of stream API in Java 8 or Cursor in Andorid)

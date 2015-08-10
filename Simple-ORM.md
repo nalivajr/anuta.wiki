@@ -73,3 +73,17 @@ Here the example of ORM usage.
             return classes;
         }
     }
+
+    // Entity Manager
+    public class SampleEntityManager extends AliceRelationalEntityManager {
+        public SampleEntityManager(Context context) {
+            super(context);
+        }
+    
+        @Override
+        protected List<Class<?>> getEntityClasses() {
+            List<Class<?>> list = new ArrayList<Class<?>>();
+            list.add(SubSubItem.class);
+            return list;
+        }
+    }

@@ -8,8 +8,8 @@ Alice does not require any additional libraries to be downloaded. Just add it as
 ## Components
 Right now Alice library contains next tools:
 * [View Injection](https://github.com/nalivajr/alice/wiki/View-Injection)
-* Adapter Tools, which implement View Holder pattern
-* Simple ORM
+* [Adapter Tools](https://github.com/nalivajr/alice/wiki/Alice-Adapter)
+* [Simple ORM](https://github.com/nalivajr/alice/wiki/Simple-ORM)
 
 All Alice's tools can be accessed using instances of util classes, which are inside Alice class. 
 

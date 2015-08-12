@@ -109,6 +109,6 @@ You also can user AliceQueryBuilder to access database.
 
 ### Important notes.
 1. EntityManager works using Java reflection, so it's not recommended to use it from Main thread. In future releases we are going to implement API for async calls.
-2. Entity object MUST have one Id and one column, which name is `BaseColumns._ID` and field type is Long
+2. Entity object MUST have one Id and one column, which name is `BaseColumns._ID` and field type is `Long`
 3. EntityManager can not work with 1-to-1, 1-to-N, N-to-1 and N-to-M relations yet, but it will be implemented soon.
 4. In future releases we also going to extend the entity manager, which will be able to read entities as stream (some kind of stream API in Java 8 or Cursor in Andorid)

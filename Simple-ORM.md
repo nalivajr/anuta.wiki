@@ -98,13 +98,13 @@ Now you are ready to use ORM tool via EntityManager.
 You also can user AliceQueryBuilder to access database.
 
     AliceQueryBuilder<SubSubItem> builder = entityManager.getQueryBuilder(SubSubItem.class);
-    Restriction restriction = builder.notEqual(BaseColumns._ID, "51");
+    Restriction restriction = builder.ge(BaseColumns._ID, "51");
     Restriction restriction3 = builder.notIn(BaseColumns._ID, new String[]{"52", "53"});
     AliceQuery<SubSubItem> query = builder
                         .and(restriction)
-                        .and(restriction3).build();
+                        .and(restriction3)
+                        .build();
 
-    long start = System.currentTimeMillis();
     List<SubSubItem> itemsList = entityManager.findByQuery(query);
 
 ### Important notes.

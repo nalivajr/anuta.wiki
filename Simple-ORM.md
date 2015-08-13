@@ -107,8 +107,18 @@ You also can user AliceQueryBuilder to access database.
 
     List<SubSubItem> itemsList = entityManager.findByQuery(query);
 
+### Async database access
+In version v0.2.0 was added an interface `AliceAsyncEntityManager` which extends `AliceEntityManager`. This interface declares methods for acync database access.
+
+`EntityManagerAsyncWrapper` is a simple implementation of `AliceAsyncEntityManager`. It supports both, synchronous and asynchronous database access. If you want to access database in acync mode, you need to provide an implementation on `ActionCallback` interaface, which will be used to deliver the result of query (or if exception occurred). You may pass `null`, if you don't want to receive result.
+
+### Entity Cursor
+One more feature in v.0.2.0 is cursor-like entity iterator. If Android application works with database, developers usually works with cursor, to work with data. Cursors allows to access data on demand. And it seems to be useful, to support this idea in ORM. Alice's Simple ORM allows you to iterate entities. `AliceEntityCursor` provides you set of methods, which are similar to methods in `Cursor` interface. You also can register contentObservers the way Android's `Cursor` allows you do that.
+
+To get an instance of `AliceEntityCursor` you may use `AliceEntityManager#getEntityCursor(AliceQuery)`
+
 ### Important notes.
-1. EntityManager works using Java reflection, so it's not recommended to use it from Main thread. In future releases we are going to implement API for async calls.
-2. Entity object MUST have one Id and one column, which name is `BaseColumns._ID` and field type is `Long`
-3. EntityManager can not work with 1-to-1, 1-to-N, N-to-1 and N-to-M relations yet, but it will be implemented soon.
-4. In future releases we also going to extend the entity manager, which will be able to read entities as stream (some kind of stream API in Java 8 or Cursor in Andorid)
+1. Entity object MUST have one Id and one column, which name is `BaseColumns._ID` and field type is `Long`.
+2. EntityManager works using Java reflection, so it's not recommended to use it from Main thread. We recomended to use `EntityManagerAsyncWrapper` which allows use both sync and async calls.
+3. AliceEntityCursor also uses reflection inside, to convert cursor to entity. So, it may be a problem to use it in main thread. But it seems to be not very heavy operation according to stress tests. We are planning to use caching strategy to improve this.
+4. EntityManager can not work with 1-to-1, 1-to-N, N-to-1 and N-to-M relations yet, but it will be implemented soon.

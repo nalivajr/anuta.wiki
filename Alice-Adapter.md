@@ -101,5 +101,31 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
         }
     }
 
-### Future plans
-Rignt now only adapters for collection of items are supported. In future we are going to add an adapter, which will extend it to support stream-like item's adapter (like `CursorAdapter`)
+### Cursor-based adapter
+In Alice release v0.2.0 Cursor-like entity iteration feature was implemented, which gives an ability to use it in adapters.
+
+Usually, if set of items, which are stored in database need to be shown as list on UI, developers use `CursorAdapter`. Since release v0.2.0 Alice provides custom adapters, which can work with `AliceEntityCursor`. It allows to recevice already build object, and bind it to view.
+
+### DataBinder and DataProvider
+`DataBinder` and `DataProvider` are interfaces, which can be used for building your own `AliceAdapter`.
+#### 1. DataBinder
+`DataBinder` declare a method, which is used to bind object to a view. This method provides you the widget to bind data, the id of this widget, id of layout, which is the view, which is used to represent item in `ListView` and final argument is the object, to be bind into view
+#### 2. DataProvider
+`DataProvider` is an abstraction, some kind of datasource for items to be represented in `ListView`. It allows to get amount of items and access item on position. `DataProvider` can be used based on `Collection` of items, array of items, on `AliceEntityCursor` or based on `AliceQuery`. To do this, you may use `Alice.adapterTools.createProvider` methods.
+
+Moreover, using `Alice.adapterTools.buildAdapter` you may create adapter using `DataProvider` and `DataBinder`. Here the example
+    
+    AliceQuery<SubSubItem> query = new BaseAliceQueryBuilder<SubSubItem>(SubSubItem.class).buildFindAllQuery();
+    DataBinder<SubSubItem> dataBinder = new DataBinder<SubSubItem>() {
+        @Override
+        public void bindView(View view, int itemLayoutId, Integer viewId, SubSubItem item) {
+            if (viewId == R.id.tv_cursor_adapter_item_id) {
+                ((TextView) view).setText(String.valueOf(item.getRowId()));
+            }
+            if (viewId == R.id.tv_cursor_adapter_item_data) {
+                ((TextView) view).setText(String.valueOf(item.getSubSubItemData()));
+            }
+        }
+    };
+    AliceAbstractAdapter<SubSubItem> adapter = Alice.adapterTools.buildAdapter(this, dataBinder, R.layout.layout_alice_cursor_adapter_item, query);
+    listView.setAdapter(adapter);

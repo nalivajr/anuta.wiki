@@ -15,3 +15,12 @@ All Alice's tools can be accessed using instances of util classes, which are ins
 
 ## Samples
 In source code you can find two modules: alice and app. Module alice contains all the code of library. It can be compiled to .aar and used in other applications. Module app contains sample activities, which can help to anderstand how to use Alice.
+
+## News
+Version v0.2.0 released
+
+1. The code was moved to by.nalivajr package.
+2. Cursor-like logic, which helps to iterate elements in database
+3. New cursor based adapter added
+4. Async Entity Manager allows to access database in background thread and receive result in callback.
+5. New adapters and also a number of utils methods for adapters creation

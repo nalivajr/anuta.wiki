@@ -3,10 +3,10 @@ View Injection tool may help developers to avoid writing 'findViewById' for each
 
 ### Annotations
 To use automatical view injection, Anuta provides four annotations:
-* @AutoActivity
-* @AutoFragment
-* @AutoView
-* @InnerView
+* `@AutoActivity`
+* `@AutoFragment`
+* `@AutoView`
+* `@InnerView`
 
 First three annotations should be used for cooresponding Android component: Activiy, Fragment and View (or ViewGroup). They indicatiates, that this components contatins properties, which are annotated with @InnerView and should be injected. Also each of fires three annotations has property called 'recursive', which is false by default and can be used for automatical view injection in sub-widgets. E.g.:
     

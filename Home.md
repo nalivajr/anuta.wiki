@@ -1,5 +1,4 @@
 # Welcome to Anuta Wiki!
-![Anuta logo](https://cloud.githubusercontent.com/assets/5110943/9425845/00db1654-492a-11e5-9ef9-3ea3cf62cb2a.png)
 
 ## Overview
 Anuta(ANdroid Useful Tools Assembly) is a set of utilities, which may help to write Android applications.

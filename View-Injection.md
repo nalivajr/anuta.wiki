@@ -51,9 +51,9 @@ First three annotations should be used for cooresponding Android component: Acti
         }
     }
 
-@AutoActivity's property 'recursive' is set to true. So, when Anuta initializes `CustomView` property, it checks recursive property and automatically initializes customView's inner properties.
+`@AutoActivity`'s property 'recursive' is set to true. So, when Anuta initializes `CustomView` property, it checks recursive property and automatically initializes customView's inner properties.
 
-@InnerView annotation specidfies the id of the component, which should be injected.
+`@InnerView` annotation specidfies the id of the component, which should be injected.
 
 ### Triggering View Injection
 Thew way of view injection in Anuta is similiar a bit to the way it does ButterKnife library. View's are injected using reflection. It seems to be a heavy operation, but you probably vill see no difference, if your view hierarchy is not very complex.

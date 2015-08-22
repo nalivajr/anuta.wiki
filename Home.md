@@ -10,6 +10,7 @@ Right now Anutalibrary contains next tools:
 * [View Injection](https://github.com/nalivajr/anuta/wiki/View-Injection)
 * [Adapter Tools](https://github.com/nalivajr/anuta/wiki/Anuta-Adapter)
 * [Simple ORM](https://github.com/nalivajr/anuta/wiki/Simple-ORM)
+* [Background task execution](https://github.com/nalivajr/anuta/wiki/Background-task-executor)
 
 All Anuta's tools can be accessed using instances of util classes, which are inside Anuta class. 
 

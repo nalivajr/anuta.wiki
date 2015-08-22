@@ -1,8 +1,8 @@
 ### Overview
-Alice provides a version of adapter, which implements View Holder pattern inside. It's similiar a bit to RecyclerView, but simplier to use.
+Anuta provides a version of adapter, which implements View Holder pattern inside. It's similiar a bit to RecyclerView, but simplier to use.
 
 ### Usage
-To use Alice's adapter you need to extend AliceAbstractAdapter class, which is generic, and implement next methids:
+To use Anuta's adapter you need to extend `AnutaAbstractAdapter` class, which is generic, and implement next methids:
 * `getViewTypeCount()` - amount of different types of view in adapter
 * `getItemViewType(int position)` - the type of item on the given position
 * `getLayoutIdForItem(int viewType)` - returns the id of layout resource by the given view type
@@ -10,15 +10,15 @@ To use Alice's adapter you need to extend AliceAbstractAdapter class, which is g
 
 Adapter automatically creates holders for views and creates views. Adapter can work with different types of views. View Holder pattern is a `Map<Integer, View>`. Adapter automatically creates map (or extract existent) one and asks your code to bind correct data to sub views.
 
-To create an instence of adapater, you need to pass a `Map<Integer, List<Integer>>`, where key is the id of resource layout, which will be used to present items, and List<Integer> is the list of ids of the inner components for layout with the given key. To create such map you may use `Alice.adapterTools.buildIdsMap(Context, int ... layoutIds)`
+To create an instence of adapater, you need to pass a `Map<Integer, List<Integer>>`, where key is the id of resource layout, which will be used to present items, and List<Integer> is the list of ids of the inner components for layout with the given key. To create such map you may use `Anuta.adapterTools.buildIdsMap(Context, int ... layoutIds)`
 
 ### Example
     // Adapter implementation
-    public class SampleAliceAdapter extends AliceAbstractAdapter<Person> {
+    public class SampleAnutaAdapter extends AnutaAbstractAdapter<Person> {
     
         private Context context;
     
-        public SampleAliceAdapter(Context context, List<Person> items, Map<Integer, List<Integer>> layoutIdToSubViewsIdsMap) {
+        public SampleAnutaAdapter(Context context, List<Person> items, Map<Integer, List<Integer>> layoutIdToSubViewsIdsMap) {
             super(context, items, layoutIdToSubViewsIdsMap);
             this.context = context;
         }
@@ -26,9 +26,9 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
         @Override
         protected int getLayoutIdForItem(int viewType) {
             if (viewType == 0) {
-                return R.layout.alice_adapter_item_left;
+                return R.layout.anuta_adapter_item_left;
             } else {
-                return R.layout.alice_adapter_item_right;
+                return R.layout.anuta_adapter_item_right;
             }
         }
     
@@ -45,7 +45,7 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
         @Override
         protected void bindView(View view, int itemLayoutId, Integer viewId, Person item) {
             switch (itemLayoutId) {
-                case R.layout.alice_adapter_item_right:
+                case R.layout.anuta_adapter_item_right:
                     switch (viewId) {
                         case R.id.iv_photo_img:
                             ((ImageView)view).setImageDrawable(context.getResources().getDrawable(item.getPhotoId()));
@@ -58,7 +58,7 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
                             break;
                     }
                     break;
-                case R.layout.alice_adapter_item_left:
+                case R.layout.anuta_adapter_item_left:
                     switch (viewId) {
                         case R.id.iv_photo_img:
                             ((ImageView)view).setImageDrawable(context.getResources().getDrawable(item.getPhotoId()));
@@ -86,8 +86,8 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
     
             List<Person> personList = createTestDataList();
     
-            Map<Integer, List<Integer>> subViewIds = Alice.adapterTools.buildIdsMap(this, R.layout.alice_adapter_item_left, R.layout.alice_adapter_item_right);
-            listView.setAdapter(new SampleAliceAdapter(this, personList, subViewIds));
+            Map<Integer, List<Integer>> subViewIds = Anuta.adapterTools.buildIdsMap(this, R.layout.anuta_adapter_item_left, R.layout.anuta_adapter_item_right);
+            listView.setAdapter(new SampleAnutaAdapter(this, personList, subViewIds));
         }
     
         @NonNull
@@ -102,20 +102,20 @@ To create an instence of adapater, you need to pass a `Map<Integer, List<Integer
     }
 
 ### Cursor-based adapter
-In Alice release v0.2.0 Cursor-like entity iteration feature was implemented, which gives an ability to use it in adapters.
+In Anuta release v0.2.0 Cursor-like entity iteration feature was implemented, which gives an ability to use it in adapters.
 
-Usually, if set of items, which are stored in database need to be shown as list on UI, developers use `CursorAdapter`. Since release v0.2.0 Alice provides custom adapters, which can work with `AliceEntityCursor`. It allows to recevice already build object, and bind it to view.
+Usually, if set of items, which are stored in database need to be shown as list on UI, developers use `CursorAdapter`. Since release v0.2.0 Anuta provides custom adapters, which can work with `AnutaEntityCursor`. It allows to recevice already build object, and bind it to view.
 
 ### DataBinder and DataProvider
-`DataBinder` and `DataProvider` are interfaces, which can be used for building your own `AliceAdapter`.
+`DataBinder` and `DataProvider` are interfaces, which can be used for building your own `AnutaAdapter`.
 #### 1. DataBinder
 `DataBinder` declare a method, which is used to bind object to a view. This method provides you the widget to bind data, the id of this widget, id of layout, which is the view, which is used to represent item in `ListView` and final argument is the object, to be bind into view
 #### 2. DataProvider
-`DataProvider` is an abstraction, some kind of datasource for items to be represented in `ListView`. It allows to get amount of items and access item on position. `DataProvider` can be used based on `Collection` of items, array of items, on `AliceEntityCursor` or based on `AliceQuery`. To do this, you may use `Alice.adapterTools.createProvider` methods.
+`DataProvider` is an abstraction, some kind of datasource for items to be represented in `ListView`. It allows to get amount of items and access item on position. `DataProvider` can be used based on `Collection` of items, array of items, on `AnutaEntityCursor` or based on `AnutaQuery`. To do this, you may use `Anuta.adapterTools.createProvider` methods.
 
-Moreover, using `Alice.adapterTools.buildAdapter` you may create adapter using `DataProvider` and `DataBinder`. Here the example
+Moreover, using `Anuta.adapterTools.buildAdapter` you may create adapter using `DataProvider` and `DataBinder`. Here the example
     
-    AliceQuery<SubSubItem> query = new BaseAliceQueryBuilder<SubSubItem>(SubSubItem.class).buildFindAllQuery();
+    AnutaQuery<SubSubItem> query = new BaseAnutaQueryBuilder<SubSubItem>(SubSubItem.class).buildFindAllQuery();
     DataBinder<SubSubItem> dataBinder = new DataBinder<SubSubItem>() {
         @Override
         public void bindView(View view, int itemLayoutId, Integer viewId, SubSubItem item) {
@@ -127,5 +127,9 @@ Moreover, using `Alice.adapterTools.buildAdapter` you may create adapter using `
             }
         }
     };
-    AliceAbstractAdapter<SubSubItem> adapter = Alice.adapterTools.buildAdapter(this, dataBinder, R.layout.layout_alice_cursor_adapter_item, query);
+    AnutaAbstractAdapter<SubSubItem> adapter = Anuta.adapterTools.buildAdapter(this, dataBinder, R.layout.layout_anuta_cursor_adapter_item, query);
     listView.setAdapter(adapter);
+
+Since version v0.3.0 Anuta's Cursor-based adapter automatically re-queries updated data and notifies UI thread via `onCursoRequerid()` method and `notifyDatasetChanged`.
+
+One more important thing is that starting from v0.3.0 database entities may have related entities and collections, so it's not recomended to use Cursor-based adapter for such entities as it may suspend UI thread.

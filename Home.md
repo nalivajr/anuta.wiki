@@ -3,7 +3,7 @@
 ## Overview
 Anuta(ANdroid Useful Tools Assembly) is a set of utilities, which may help to write Android applications.
 
-Anutadoes not require any additional libraries to be downloaded. Just add it as a dependency to your project and it's ready to be used.
+Anut adoes not require any additional libraries to be downloaded. Just add it as a dependency to your project and it's ready to be used.
 
 ## Components
 Right now Anutalibrary contains next tools:

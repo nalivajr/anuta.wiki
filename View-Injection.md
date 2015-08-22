@@ -1,8 +1,8 @@
 ## Overview
-View Injection tool may help developers to avoid writing 'findViewById' for each widget and casting it to appropriate type. Alice will do it for you.
+View Injection tool may help developers to avoid writing 'findViewById' for each widget and casting it to appropriate type. Anuta will do it for you.
 
 ### Annotations
-To use automatical view injection, alice provides four annotations:
+To use automatical view injection, Anuta provides four annotations:
 * @AutoActivity
 * @AutoFragment
 * @AutoView
@@ -46,29 +46,29 @@ First three annotations should be used for cooresponding Android component: Acti
         @Override
         protected void onCreate(Bundle savedInstanceState) {
             super.onCreate(savedInstanceState);
-            Alice.viewTools.setContentView(this);
+            Anuta.viewTools.setContentView(this);
             view.setText("This is text");
         }
     }
 
-@AutoActivity's property 'recursive' is set to true. So, when alice initializes `CustomView` property, it checks recursive property and automatically initializes customView's inner properties.
+@AutoActivity's property 'recursive' is set to true. So, when Anuta initializes `CustomView` property, it checks recursive property and automatically initializes customView's inner properties.
 
 @InnerView annotation specidfies the id of the component, which should be injected.
 
 ### Triggering View Injection
-Thew way of view injection in Alice is similiar a bit to the way it does ButterKnife library. View's are injected using reflection. It seems to be a heavy operation, but you probably vill see no difference, if your view hierarchy is not very complex.
+Thew way of view injection in Anuta is similiar a bit to the way it does ButterKnife library. View's are injected using reflection. It seems to be a heavy operation, but you probably vill see no difference, if your view hierarchy is not very complex.
 To trigger view injection you need to call 
-* `Alice.viewTools.setContentView` to initialize activity's inner views
-* `Alice.viewTools.createView` to initialize fragment's inner views
-* `Alice.viewTools.initView` to initialize custom view's inner views
+* `Anuta.viewTools.setContentView` to initialize activity's inner views
+* `Anuta.viewTools.createView` to initialize fragment's inner views
+* `Anuta.viewTools.initView` to initialize custom view's inner views
 
 Also you can manualy specify `recusrsive` strategy by passing it as a param for these methods.
 
 ### Automatical View Injection in Activities
-The ability to receive callbacks of activity's lifecycle allows Alice to start view injection process for automatically. To do this, your `Application` class should extend `AliceApplication` or register callbacks
+The ability to receive callbacks of activity's lifecycle allows Anuta to start view injection process for automatically. To do this, your `Application` class should extend `AnutaApplication` or register callbacks
 
     @Override
     public void onCreate() {
         super.onCreate();
-        registerActivityLifecycleCallbacks(new AliceActivityLifecycleCallbacks());
+        registerActivityLifecycleCallbacks(new AnutaActivityLifecycleCallbacks());
     }

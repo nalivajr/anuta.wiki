@@ -9,6 +9,7 @@ This page discribes Simple ORM tool, which is implemented in Anuta. This tool is
 * The ability to inherit columns from parent objects
 * Provides query builders to create complex clause selections
 * Complex object inside entity could be stored in DB without necessity to add any relations or tables
+* Ability to work with One-To-One, Onet-To-Many, Many-To-Many relations, cascade save/update and lazy loading
 * Easy to use, good performance
 
 ### Annotations

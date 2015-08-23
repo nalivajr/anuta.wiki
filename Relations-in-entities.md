@@ -33,3 +33,115 @@ To increase performance and avoid useless data loading, Anuta supports lazy-load
 1. Anuta automaticaly created relation tables and relation columns during database initialization. We are going to improve this feature to make it more flexible and configurable
 2. It not required to describe forieng key columns in entities. You may have `@OneToMany` collection of user in `Group`, but it is not required to have `@RelatedEntity Group` or `@Column("group_id")` in `User` entity. One annotation is enough.
 3. In future release we are going to extend `EntityCursor` possibilities to be used as `Lazy-link` to relared entities and collections of entities. This will help to reduce memory usage and load any related entity on demand
+
+### Sample
+
+    @Entity(authority = Contract.AUTHORITY)
+    public class User {
+
+        @Id
+        @Column (BaseColumns._ID)
+        private Long id;
+
+        @Column
+        private String name;
+
+        @Column
+        private String gender;
+
+        @RelatedEntity(relationColumnName = "gender", relationReferencedColumnName = "gender", dependentEntityClass = User.class)
+        private Group genderGroup;
+
+        @OneToMany
+        private Collection<Group> curatingGroup;
+
+        @ManyToMany(lazyFetch = false)
+        private Set<Group> attendingGroup;
+
+        @ManyToMany
+        private Set<Game> favouriteGames;
+
+        //get/set methods
+    }
+
+
+    @Entity(authority = Contract.AUTHORITY)
+    public class Game {
+    
+        @Id
+        @Column(BaseColumns._ID)
+        private Long id;
+    
+        @Column
+        private String name;
+    
+        @RelatedEntity(dependentEntityClass = Game.class)
+        private User creator;
+    
+        @RelatedEntity(dependentEntityClass = Game.class)
+        private Group officialGroup;
+    
+        @ManyToMany
+        private Group[] fanGroups;
+       
+        //get/set methods
+    }
+
+    @Entity(authority = Contract.AUTHORITY, tableName = "BaseGroup")
+    public class Group {
+    
+        @Id
+        @Column(BaseColumns._ID)
+        private Long id;
+    
+        @Column
+        private String groupCode;
+    
+        @Column
+        private String gender;
+    
+        @RelatedEntity(dependentEntityClass = Group.class)
+        private User user;
+    
+        @RelatedEntity(dependentEntityClass = Game.class)
+        private Game officialGame;
+    
+        @OneToMany(relationColumnName = "gender", relationReferencedColumnName = "gender")
+        private List<User> genderUsers;
+    
+        @ManyToMany
+        private Game[] supportGames;
+    
+        @ManyToMany
+        private Set<User> attendingUsers;
+    
+        //get/set methods
+    }
+
+
+    //somewhere in code
+    User user = new User();
+    user.setName("Test");
+    user.setGender("Male");
+
+    Group groupA = new Group();
+    groupA.setGroupCode("Test Group A");
+
+    Group groupB = new Group();
+    groupB.setGroupCode("Test Group B");
+    user.setCuratingGroup(Arrays.asList(groupA));
+    user.setAttendingGroup(new HashSet<Group>(Arrays.asList(groupA, groupB)));
+
+    Game game1 = new Game();
+    game1.setName("Test game 1");
+    game1.setCreator(user);
+    game1.setOfficialGroup(groupA);
+
+    Game game2 = new Game();
+    game2.setName("Test game 2");
+    game2.setCreator(user);
+    groupB.setSupportGames(new Game[]{game1, game2});
+
+    user = entityManager.save(user);  //saves user and related objects
+    user = entityManager.getPlainEntity(User.class, String.valueOf(user.getId()));  //loads entity without related collections
+    user = entityManager.initialize(user);   //initializes all related entities and collections

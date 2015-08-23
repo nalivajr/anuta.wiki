@@ -27,7 +27,10 @@ Version v0.2.0 released
 5. New adapters and also a number of utils methods for adapters creation
 
 Version v0.3.0 released. Alice was renamed to Anuta
-1. The component, for background task execution and optional UI notification was added.
-2. Relation in ORM
-3. QueryBuilder was extended
-4. Entity Cursor can be configured to auto-requery updated data
+
+1. Alice was renamed to Anuta
+2. The component, for background task execution and optional UI notification was added.
+3. Relation in ORM
+4. QueryBuilder was extended
+5. Entity Cursor can be configured to auto-requery updated data
+6. Background task execution

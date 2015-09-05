@@ -34,3 +34,11 @@ Version v0.3.0 released. Alice was renamed to Anuta
 4. QueryBuilder was extended
 5. Entity Cursor can be configured to auto-requery updated data
 6. Background task execution
+
+Version v0.3.1 released.
+
+1. Test for Anuta entity manager were added
+2. MIME-types can be specified for entities
+3. LazyCollection introduced to represent not loaded related items collections.
+4. The ability to specify cascade insert/update/delete strategies for related entities
+5. Cascade deletetion was added

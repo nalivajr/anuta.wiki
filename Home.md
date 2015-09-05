@@ -26,7 +26,7 @@ In source code you can find two modules: anuta and app. Module `anuta` contains 
 4. Async Entity Manager allows to access database in background thread and receive result in callback.
 5. New adapters and also a number of utils methods for adapters creation
 
-#### Version v0.3.0 released. Alice was renamed to Anuta
+#### Version v0.3.0 released.
 
 1. Alice was renamed to Anuta
 2. The component, for background task execution and optional UI notification was added.

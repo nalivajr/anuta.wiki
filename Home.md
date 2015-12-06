@@ -17,6 +17,17 @@ All Anuta's tools can be accessed using instances of util classes, which are ins
 ## Samples
 In source code you can find two modules: anuta and app. Module `anuta` contains all the code of library. It can be compiled to .aar and used in other applications. Module `app` contains sample activities, which can help to anderstand how to use Anuta.
 
+## Repository
+### Maven
+`<dependency>`  
+    `<groupId>com.github.nalivajr</groupId>`  
+    `<artifactId>anuta</artifactId>`  
+    `<version>1.0.1-beta</version>`  
+`</dependency>`  
+
+### Gradle
+`compile 'com.github.nalivajr:anuta:1.0.1-beta'`
+
 ## News
 #### Version v0.2.0 released
 
@@ -42,3 +53,10 @@ In source code you can find two modules: anuta and app. Module `anuta` contains 
 3. LazyCollection introduced to represent not loaded related items collections.
 4. The ability to specify cascade insert/update/delete strategies for related entities
 5. Cascade deletetion was added
+
+#### Version v0.3.2 released.
+
+1. Anuta is available from Maven repository
+2. Improving performance for Anuta ORM
+3. Extending availability for new Android versions
+4. Fixing issues

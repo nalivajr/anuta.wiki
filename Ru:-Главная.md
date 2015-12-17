@@ -5,7 +5,7 @@ Anuta не требует использования никаких дополн
 ## Компоненты библиотеки
 На данный момент библиотека содержит инструменты для:
 * [Инициализации View](https://github.com/nalivajr/anuta/wiki/View-Injection)
-* [Работы с адаптерами](https://github.com/nalivajr/anuta/wiki/Anuta-Adapter)
+* [Работы с адаптерами](https://github.com/nalivajr/anuta/wiki/Ru:-%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B5%D1%80%D1%8B)
 * [Работыс БД (простая ORM)](https://github.com/nalivajr/anuta/wiki/Simple-ORM)
 * [Исполнение фоновых задач](https://github.com/nalivajr/anuta/wiki/Background-task-executor)
 

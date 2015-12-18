@@ -7,7 +7,7 @@ Anuta не требует использования никаких дополн
 * [Инициализации View](https://github.com/nalivajr/anuta/wiki/View-Injection)
 * [Работы с адаптерами](https://github.com/nalivajr/anuta/wiki/Ru:-%D0%90%D0%B4%D0%B0%D0%BF%D1%82%D0%B5%D1%80%D1%8B)
 * [Работыс БД (простая ORM)](https://github.com/nalivajr/anuta/wiki/Simple-ORM)
-* [Исполнение фоновых задач](https://github.com/nalivajr/anuta/wiki/Background-task-executor)
+* [Исполнение фоновых задач](https://github.com/nalivajr/anuta/wiki/Ru:-%D0%92%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%D0%B8%D0%B5-%D1%84%D0%BE%D0%BD%D0%BE%D0%B2%D1%8B%D1%85-%D0%B7%D0%B0%D0%B4%D0%B0%D1%87)
 
 Все эти инструменты могут быть использованы через статические экземпляры соответсввующих классов внутри класса `Anuta`
 
